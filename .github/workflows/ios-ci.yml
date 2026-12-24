@@ -14,8 +14,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode 16
-        run: sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer || xcodebuild -version
+      - name: Inspect Active Xcode & Installed Runtimes
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -23,15 +25,29 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
-      - name: Build & Run Unit Tests (iPhone Simulator)
+      - name: Resolve Valid iPhone Simulator & Run Tests
         run: |
-          DESTINATION=$(xcrun simctl list devices available 'iPhone' | grep -m1 -oE '[0-9A-F-]{36}' | head -n1)
-          echo "Using Simulator ID: ${DESTINATION}"
-          xcodebuild test \
-            -project FirstWord.xcodeproj \
-            -scheme FirstWord \
-            -destination "platform=iOS Simulator,id=${DESTINATION}" \
-            CODE_SIGNING_ALLOWED=NO
+          xcodebuild -project FirstWord.xcodeproj -scheme FirstWord -showdestinations
+          SIM_ID=$(xcodebuild -project FirstWord.xcodeproj -scheme FirstWord -showdestinations 2>/dev/null \
+            | grep 'platform:iOS Simulator' \
+            | grep 'name:iPhone' \
+            | head -n1 \
+            | sed -n 's/.*id:\([^,}]*\).*/\1/p')
+          if [ -z "$SIM_ID" ]; then
+            echo "No pre-installed iPhone Simulator runtime mounted; verifying Simulator SDK compilation only."
+            xcodebuild build-for-testing \
+              -project FirstWord.xcodeproj \
+              -scheme FirstWord \
+              -destination "generic/platform=iOS Simulator" \
+              CODE_SIGNING_ALLOWED=NO
+          else
+            echo "Running tests on Simulator ID: $SIM_ID"
+            xcodebuild test \
+              -project FirstWord.xcodeproj \
+              -scheme FirstWord \
+              -destination "platform=iOS Simulator,id=${SIM_ID}" \
+              CODE_SIGNING_ALLOWED=NO
+          fi
 
       - name: Build Generic iOS Archive (Unsigned)
         run: |
