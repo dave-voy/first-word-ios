@@ -1,0 +1,91 @@
+name: FirstWord
+options:
+  bundleIdPrefix: com.firstword
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.1.0"
+    CURRENT_PROJECT_VERSION: "2"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+
+targets:
+  FirstWord:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: FirstWord
+        excludes:
+          - Resources/Info.plist
+          - Resources/FirstWord.entitlements
+      - path: Shared
+    resources:
+      - path: FirstWord/Resources/FirstWordBible.sqlite
+      - path: FirstWord/Resources/study_guide_365.json
+      - path: FirstWord/Resources/downloadable_catalog.json
+      - path: FirstWord/Resources/Assets.xcassets
+      - path: FirstWord/Resources/Fonts/lora_variable.ttf
+      - path: FirstWord/Resources/Fonts/lora_italic_variable.ttf
+      - path: FirstWord/Resources/Fonts/jakarta_variable.ttf
+    dependencies:
+      - target: FirstWordWidgetExtension
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstword.app
+        INFOPLIST_FILE: FirstWord/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FirstWord/Resources/FirstWord.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  FirstWordWidgetExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: FirstWordWidgetExtension
+        excludes:
+          - Info.plist
+          - FirstWordWidget.entitlements
+      - path: Shared
+    resources:
+      - path: FirstWord/Resources/study_guide_365.json
+    dependencies:
+      - sdk: libsqlite3.tbd
+      - sdk: WidgetKit.framework
+      - sdk: AppIntents.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.firstword.app.widget
+        INFOPLIST_FILE: FirstWordWidgetExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FirstWordWidgetExtension/FirstWordWidget.entitlements
+        SKIP_INSTALL: "YES"
+
+  FirstWordTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: FirstWordTests
+    dependencies:
+      - target: FirstWord
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+
+schemes:
+  FirstWord:
+    build:
+      targets:
+        FirstWord: all
+        FirstWordWidgetExtension: all
+        FirstWordTests: [test]
+    test:
+      targets:
+        - FirstWordTests

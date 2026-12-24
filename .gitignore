@@ -1,0 +1,13 @@
+# Xcode & macOS artifacts
+*.xcodeproj
+!*.xcodeproj/project.pbxproj
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+build/
+DerivedData/
+*.ipa
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+xcuserdata/
+.DS_Store

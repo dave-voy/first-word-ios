@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ASV",
+    "code": "ASV",
+    "name": "American Standard Version (1901)",
+    "language": "en",
+    "licenseName": "Public Domain Worldwide",
+    "licenseDetails": "Published in 1901; copyright expired and in the public domain worldwide.",
+    "sourceUrl": "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/ASV.json",
+    "verseCount": 31102,
+    "checksumSha256": "602445e22c280a682ac4c489117ead179271f5ee50a78ee4531b249c71e7ce99"
+  },
+  {
+    "id": "AKJV",
+    "code": "AKJV",
+    "name": "American King James Version",
+    "language": "en",
+    "licenseName": "Public Domain Worldwide",
+    "licenseDetails": "Modern spelling update of KJV dedicated to the public domain by Michael Peter Johnson.",
+    "sourceUrl": "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/AKJV.json",
+    "verseCount": 31102,
+    "checksumSha256": "aaa744c56e7ddead9c7e48869e8339f8e604144f89b33605068220643281a3d7"
+  },
+  {
+    "id": "Darby",
+    "code": "DBY",
+    "name": "Darby Translation (1889)",
+    "language": "en",
+    "licenseName": "Public Domain Worldwide",
+    "licenseDetails": "Translated by John Nelson Darby (d. 1882); public domain worldwide.",
+    "sourceUrl": "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/Darby.json",
+    "verseCount": 31102,
+    "checksumSha256": "5f3c9dd04a4d92084a8f506baf62972f9a6c45aa0ea390e3bcdaea71e3aeb294"
+  },
+  {
+    "id": "YLT",
+    "code": "YLT",
+    "name": "Youngs Literal Translation (1898)",
+    "language": "en",
+    "licenseName": "Public Domain Worldwide",
+    "licenseDetails": "Translated by Robert Young (d. 1888); public domain worldwide.",
+    "sourceUrl": "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/YLT.json",
+    "verseCount": 31102,
+    "checksumSha256": "d55ef42dae715c4fc5d00049011b818a42a99e0ff419f5f08bc37cea0b4f12e3"
+  }
+]
